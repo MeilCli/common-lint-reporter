@@ -223,12 +223,12 @@ class GitHubContext {
 // EXTERNAL MODULE: ./node_modules/.pnpm/cross-fetch@4.1.0/node_modules/cross-fetch/dist/node-ponyfill.js
 var node_ponyfill = __webpack_require__(45745);
 var node_ponyfill_default = /*#__PURE__*/__webpack_require__.n(node_ponyfill);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.8_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/core/ApolloClient.js + 3 modules
-var ApolloClient = /*#__PURE__*/__webpack_require__(68486);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.8_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/HttpLink.js + 8 modules
-var HttpLink = /*#__PURE__*/__webpack_require__(69927);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.8_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/cache/inmemory/inMemoryCache.js + 8 modules
-var inMemoryCache = /*#__PURE__*/__webpack_require__(30859);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.9_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/core/ApolloClient.js + 3 modules
+var ApolloClient = /*#__PURE__*/__webpack_require__(29159);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.9_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/HttpLink.js + 8 modules
+var HttpLink = /*#__PURE__*/__webpack_require__(33672);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.9_graphql-ws@6.4.3_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/cache/inmemory/inMemoryCache.js + 8 modules
+var inMemoryCache = /*#__PURE__*/__webpack_require__(24332);
 // EXTERNAL MODULE: ./graphql/graphql.ts + 2 modules
 var graphql = __webpack_require__(36784);
 ;// ./src/github/client.ts
