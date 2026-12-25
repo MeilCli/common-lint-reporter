@@ -1,5 +1,5 @@
-export const __webpack_esm_ids__ = [121];
-export const __webpack_esm_modules__ = {
+export const __webpack_esm_ids__ = [121],
+__webpack_esm_modules__ = {
 
 /***/ 89170
 (__unused_webpack_module, exports) {
@@ -36974,7 +36974,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 22989
+/***/ 64593
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -37133,97 +37133,6 @@ var external_path_ = __webpack_require__(12521);
 var external_http_ = __webpack_require__(53782);
 // EXTERNAL MODULE: external "https"
 var external_https_ = __webpack_require__(33871);
-;// ./node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/proxy.js
-function getProxyUrl(reqUrl) {
-    const usingSsl = reqUrl.protocol === 'https:';
-    if (checkBypass(reqUrl)) {
-        return undefined;
-    }
-    const proxyVar = (() => {
-        if (usingSsl) {
-            return process.env['https_proxy'] || process.env['HTTPS_PROXY'];
-        }
-        else {
-            return process.env['http_proxy'] || process.env['HTTP_PROXY'];
-        }
-    })();
-    if (proxyVar) {
-        try {
-            return new DecodedURL(proxyVar);
-        }
-        catch (_a) {
-            if (!proxyVar.startsWith('http://') && !proxyVar.startsWith('https://'))
-                return new DecodedURL(`http://${proxyVar}`);
-        }
-    }
-    else {
-        return undefined;
-    }
-}
-function checkBypass(reqUrl) {
-    if (!reqUrl.hostname) {
-        return false;
-    }
-    const reqHost = reqUrl.hostname;
-    if (isLoopbackAddress(reqHost)) {
-        return true;
-    }
-    const noProxy = process.env['no_proxy'] || process.env['NO_PROXY'] || '';
-    if (!noProxy) {
-        return false;
-    }
-    // Determine the request port
-    let reqPort;
-    if (reqUrl.port) {
-        reqPort = Number(reqUrl.port);
-    }
-    else if (reqUrl.protocol === 'http:') {
-        reqPort = 80;
-    }
-    else if (reqUrl.protocol === 'https:') {
-        reqPort = 443;
-    }
-    // Format the request hostname and hostname with port
-    const upperReqHosts = [reqUrl.hostname.toUpperCase()];
-    if (typeof reqPort === 'number') {
-        upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
-    }
-    // Compare request host against noproxy
-    for (const upperNoProxyItem of noProxy
-        .split(',')
-        .map(x => x.trim().toUpperCase())
-        .filter(x => x)) {
-        if (upperNoProxyItem === '*' ||
-            upperReqHosts.some(x => x === upperNoProxyItem ||
-                x.endsWith(`.${upperNoProxyItem}`) ||
-                (upperNoProxyItem.startsWith('.') &&
-                    x.endsWith(`${upperNoProxyItem}`)))) {
-            return true;
-        }
-    }
-    return false;
-}
-function isLoopbackAddress(host) {
-    const hostLower = host.toLowerCase();
-    return (hostLower === 'localhost' ||
-        hostLower.startsWith('127.') ||
-        hostLower.startsWith('[::1]') ||
-        hostLower.startsWith('[0:0:0:0:0:0:0:1]'));
-}
-class DecodedURL extends URL {
-    constructor(url, base) {
-        super(url, base);
-        this._decodedUsername = decodeURIComponent(super.username);
-        this._decodedPassword = decodeURIComponent(super.password);
-    }
-    get username() {
-        return this._decodedUsername;
-    }
-    get password() {
-        return this._decodedPassword;
-    }
-}
-//# sourceMappingURL=proxy.js.map
 // EXTERNAL MODULE: ./node_modules/.pnpm/tunnel@0.0.6/node_modules/tunnel/index.js
 var tunnel = __webpack_require__(30023);
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.25.0/node_modules/undici/index.js
@@ -37292,7 +37201,7 @@ var MediaTypes;
  * Returns the proxy URL, depending upon the supplied url and proxy environment variables.
  * @param serverUrl  The server URL where the request will be sent. For example, https://api.github.com
  */
-function lib_getProxyUrl(serverUrl) {
+function getProxyUrl(serverUrl) {
     const proxyUrl = pm.getProxyUrl(new URL(serverUrl));
     return proxyUrl ? proxyUrl.href : '';
 }
@@ -40037,11 +39946,11 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.HttpClient = exports.HttpClientResponse = exports.HttpClientError = exports.MediaTypes = exports.Headers = exports.HttpCodes = void 0;
 exports.getProxyUrl = getProxyUrl;
 exports.isHttps = isHttps;
-const http = __importStar((external_http_namespaceFn()));
-const https = __importStar((external_https_namespaceFn()));
-const pm = __importStar((proxy_namespaceFn()));
-const tunnel = __importStar((tunnel_namespaceFn()));
-const undici_1 = (undici_namespaceFn());
+const http = __importStar((external_http_namespaceFn(1)));
+const https = __importStar((external_https_namespaceFn(1)));
+const pm = __importStar((proxy_namespaceFn(1)));
+const tunnel = __importStar((tunnel_namespaceFn(1)));
+const undici_1 = (undici_namespaceFn(1));
 var HttpCodes;
 (function (HttpCodes) {
     HttpCodes[HttpCodes["OK"] = 200] = "OK";
@@ -40729,27 +40638,28 @@ const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => ((c[k.toLowerCa
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/@actions+http-client@3.0.2/node_modules/@actions/http-client/lib/proxy.js
-var proxy_namespaceFn = () => {
+const proxy_namespaceFn = () => {
 	return __webpack_require__(89170);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/tunnel@0.0.6/node_modules/tunnel/index.js
-var tunnel_namespaceFn = () => {
+const tunnel_namespaceFn = () => {
 	return __webpack_require__(30023);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.25.0/node_modules/undici/index.js
-var undici_namespaceFn = () => {
-	return __webpack_require__(44992);
+let undici;
+const undici_namespaceFn = (undici_uncached) => {
+	return undici_uncached ? __webpack_require__(44992) : undici || (undici = __webpack_require__(44992));
 };
 
 // EXTERNAL MODULE: external "http"
-var external_http_namespaceFn = () => {
+const external_http_namespaceFn = () => {
 	return __webpack_require__(58611);
 };
 
 // EXTERNAL MODULE: external "https"
-var external_https_namespaceFn = () => {
+const external_https_namespaceFn = () => {
 	return __webpack_require__(65692);
 };
 
@@ -43995,8 +43905,8 @@ __webpack_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: hashFiles
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 13 modules
-var core = __webpack_require__(22989);
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/core.js + 12 modules
+var core = __webpack_require__(64593);
 // EXTERNAL MODULE: external "fs"
 var external_fs_ = __webpack_require__(44421);
 ;// ./node_modules/.pnpm/@actions+glob@0.7.0/node_modules/@actions/glob/lib/internal-glob-options-helper.js
@@ -46943,7 +46853,7 @@ class Pattern {
      */
     static fixupPattern(pattern, homedir) {
         // Empty
-        ;(0,external_assert_["default"])(pattern, 'pattern cannot be empty');
+        (0,external_assert_["default"])(pattern, 'pattern cannot be empty');
         // Must not contain `.` segment, unless first segment
         // Must not contain `..` segment
         const literalSegments = new Path(pattern).segments.map(x => Pattern.getLiteral(x));
@@ -50407,7 +50317,7 @@ function warnAboutDataLoss(existingRef, incomingObj, storeFieldName, store) {
             }
         });
     }
-    (/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(127, fieldName, parentType, childTypenames.length ?
+    ;(/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(127, fieldName, parentType, childTypenames.length ?
         "either ensure all objects of type " +
             childTypenames.join(" and ") +
             " have an ID or a custom merge function, or "
@@ -50786,7 +50696,7 @@ class InMemoryCache extends ApolloCache {
             return this.policies.identify(object)[0];
         }
         catch (e) {
-            (/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(e);
+            ;(/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(e);
         }
     }
     evict(options) {
@@ -52063,7 +51973,7 @@ function makeMergeObjectsFunction(store) {
     };
 }
 function warnAboutScalarConfig(typename, fieldName, scalar, kind) {
-    (/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_14__/* .invariant */ .V1.warn(120, `${typename}.${fieldName}`, scalar, kind);
+    ;(/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_14__/* .invariant */ .V1.warn(120, `${typename}.${fieldName}`, scalar, kind);
 }
 //# sourceMappingURL=policies.js.map
 
@@ -52194,7 +52104,7 @@ class NotImplementedHandler {
         return false;
     }
     prepareRequest(request) {
-        ;(0,invariant/* invariant */.V1)(!(0,hasDirectives/* hasDirectives */.d)(["defer", "stream"], request.query), 70);
+        (0,invariant/* invariant */.V1)(!(0,hasDirectives/* hasDirectives */.d)(["defer", "stream"], request.query), 70);
         return request;
     }
     extractErrors() { }
@@ -52517,7 +52427,7 @@ class QueryManager {
         });
     }
     fetchQuery(options, networkStatus) {
-        ;(0,checkDocument/* checkDocument */.s)(options.query, ast/* OperationTypeNode */.cE.QUERY);
+        (0,checkDocument/* checkDocument */.s)(options.query, ast/* OperationTypeNode */.cE.QUERY);
         // do the rest asynchronously to keep the same rejection timing as
         // checks further in `.mutate`
         return (async () => (0,cjs.lastValueFrom)(this.fetchObservableWithInfo(options, {
@@ -52596,7 +52506,7 @@ class QueryManager {
         };
     }
     watchQuery(options) {
-        ;(0,checkDocument/* checkDocument */.s)(options.query, ast/* OperationTypeNode */.cE.QUERY);
+        (0,checkDocument/* checkDocument */.s)(options.query, ast/* OperationTypeNode */.cE.QUERY);
         const query = this.transform(options.query);
         // assign variable default values if supplied
         // NOTE: We don't modify options.query here with the transformed query to
@@ -55676,7 +55586,7 @@ function getTrackingOperatorPromise(defaultValue) {
     return { promise, operator };
 }
 function warnOnFeud(query, diff) {
-    (/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(92, (0,getOperationName/* getOperationName */.n)(query, "(anonymous)"), diff.missing?.missing);
+    ;(/* inlined export .__DEV__ */false) && invariant/* invariant */.V1.warn(92, (0,getOperationName/* getOperationName */.n)(query, "(anonymous)"), diff.missing?.missing);
 }
 //# sourceMappingURL=ObservableQuery.js.map
 
@@ -56066,7 +55976,7 @@ class QueryInfo {
     }
 }
 function warnAboutPartialCacheResult(query, networkResult, diff) {
-    (/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_6__/* .invariant */ .V1.warn(
+    ;(/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_6__/* .invariant */ .V1.warn(
         93,
         (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_2__/* .getOperationName */ .n)(query, "(anonymous)"),
         diff.missing?.missing,
@@ -56169,7 +56079,9 @@ var NetworkStatus;
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   K: () => (/* binding */ CombinedGraphQLErrors)
 /* harmony export */ });
-/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+}
 
 function defaultFormatMessage(errors) {
     return (errors
@@ -56244,7 +56156,7 @@ class CombinedGraphQLErrors extends Error {
     * @param options - Additional context that could be useful when formatting
     * the message.
     */
-    static formatMessage = defaultFormatMessage;
+    static formatMessage = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? (defaultFormatMessage) : null);
     /**
     * The raw list of GraphQL errors returned by the `errors` field in the GraphQL response.
     */
@@ -56281,7 +56193,9 @@ class CombinedGraphQLErrors extends Error {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   d: () => (/* binding */ CombinedProtocolErrors)
 /* harmony export */ });
-/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+}
 
 function defaultFormatMessage(errors) {
     return errors.map((e) => e.message || "Error message not found.").join("\n");
@@ -56345,7 +56259,7 @@ class CombinedProtocolErrors extends Error {
     * @param options - Additional context that could be useful when formatting
     * the message.
     */
-    static formatMessage = defaultFormatMessage;
+    static formatMessage = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? (defaultFormatMessage) : null);
     /**
     * The raw list of errors returned by the top-level `errors` field in the
     * multipart HTTP subscription response.
@@ -56446,7 +56360,9 @@ const LinkError = (/* unused pure expression or super */ null && ({
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   g: () => (/* binding */ ServerError)
 /* harmony export */ });
-/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+}
 
 /**
  * Represents an error when a non-200 HTTP status code is returned from the
@@ -56532,7 +56448,9 @@ class ServerError extends Error {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   f: () => (/* binding */ ServerParseError)
 /* harmony export */ });
-/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+}
 
 /**
  * Represents a failure to parse the response as JSON from the server. This
@@ -56615,7 +56533,9 @@ class ServerParseError extends Error {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   e: () => (/* binding */ UnconventionalError)
 /* harmony export */ });
-/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(48263);
+}
 
 /**
  * A wrapper error type that represents a non-standard error thrown from a
@@ -56772,6 +56692,107 @@ function brand(error) {
     });
 }
 //# sourceMappingURL=utils.js.map
+
+/***/ },
+
+/***/ 97889
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   H: () => (/* binding */ ClientAwarenessLink)
+/* harmony export */ });
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_link__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(71350);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(54336);
+}
+
+
+/**
+ * `ClientAwarenessLink` provides support for providing client awareness
+ * features.
+ *
+ * @remarks
+ *
+ * Client awareness adds identifying information about the client to HTTP
+ * requests for use with metrics reporting tools, such as [Apollo GraphOS](https://apollographql.com/docs/graphos/platform).
+ * It is included in the functionality of [`HttpLink`](https://apollographql.com/docs/react/api/link/apollo-link-http) by default.
+ *
+ * Client awareness distinguishes between user-provided client awareness
+ * (provided by the `clientAwareness` option) and enhanced client awareness
+ * (provided by the `enhancedClientAwareness` option). User-provided client
+ * awareness enables you to set a customized client name and version for
+ * identification in metrics reporting tools. Enhanced client awareness enables
+ * the identification of the Apollo Client package name and version.
+ *
+ * @example
+ *
+ * ```ts
+ * import { ClientAwarenessLink } from "@apollo/client/link/client-awareness";
+ *
+ * const link = new ClientAwarenessLink({
+ *   clientAwareness: {
+ *     name: "My Client",
+ *     version: "1",
+ *   },
+ *   enhancedClientAwareness: {
+ *     transport: "extensions",
+ *   },
+ * });
+ * ```
+ */
+class ClientAwarenessLink extends (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? (_apollo_client_link__WEBPACK_IMPORTED_MODULE_0__/* .ApolloLink */ .C) : class {}) {
+    constructor(options = {}) {
+        super((operation, forward) => {
+            const client = operation.client;
+            const clientOptions = client["queryManager"].clientOptions;
+            const context = operation.getContext();
+            {
+                const { name, version, transport = "headers", } = (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__/* .compact */ .o)({}, clientOptions.clientAwareness, options.clientAwareness, context.clientAwareness);
+                if (transport === "headers") {
+                    operation.setContext(({ headers }) => {
+                        return {
+                            headers: (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__/* .compact */ .o)(
+                            // setting these first so that they can be overridden by user-provided headers
+                            {
+                                "apollographql-client-name": name,
+                                "apollographql-client-version": version,
+                            }, headers),
+                        };
+                    });
+                }
+            }
+            {
+                const { transport = "extensions" } = (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__/* .compact */ .o)({}, clientOptions.enhancedClientAwareness, options.enhancedClientAwareness);
+                if (transport === "extensions") {
+                    operation.extensions = (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__/* .compact */ .o)(
+                    // setting these first so that it can be overridden by user-provided extensions
+                    {
+                        clientLibrary: {
+                            name: "@apollo/client",
+                            version: client.version,
+                        },
+                    }, operation.extensions);
+                }
+                if (transport === "headers") {
+                    operation.setContext(({ headers }) => {
+                        return {
+                            headers: (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_1__/* .compact */ .o)(
+                            // setting these first so that they can be overridden by user-provided headers
+                            {
+                                "apollographql-library-name": "@apollo/client",
+                                "apollographql-library-version": client.version,
+                            }, headers),
+                        };
+                    });
+                }
+            }
+            return forward(operation);
+        });
+    }
+}
+//# sourceMappingURL=ClientAwarenessLink.js.map
 
 /***/ },
 
@@ -57075,250 +57096,297 @@ const execute = _ApolloLink_js__WEBPACK_IMPORTED_MODULE_0__/* .ApolloLink */ .C.
 
 /***/ },
 
-/***/ 22187
+/***/ 28193
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   G: () => (/* binding */ BaseHttpLink)
+/* harmony export */ });
+/* unused harmony import specifier */ var checkFetcher;
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(71530);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_link__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(71350);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_link_utils__WEBPACK_IMPORTED_MODULE_2__ = /*#__PURE__*/__webpack_require__(3955);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities__WEBPACK_IMPORTED_MODULE_3__ = /*#__PURE__*/__webpack_require__(24007);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_5__ = /*#__PURE__*/__webpack_require__(54336);
+}
+/* harmony import */ var _apollo_client_utilities_internal_globals__WEBPACK_IMPORTED_MODULE_6__ = /*#__PURE__*/__webpack_require__(86386);
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _parseAndCheckHttpResponse_js__WEBPACK_IMPORTED_MODULE_7__ = /*#__PURE__*/__webpack_require__(17797);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _rewriteURIForGET_js__WEBPACK_IMPORTED_MODULE_8__ = /*#__PURE__*/__webpack_require__(60323);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _selectHttpOptionsAndBody_js__WEBPACK_IMPORTED_MODULE_9__ = /*#__PURE__*/__webpack_require__(42803);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _selectURI_js__WEBPACK_IMPORTED_MODULE_10__ = /*#__PURE__*/__webpack_require__(39392);
+}
 
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  P: () => (/* binding */ HttpLink)
-});
-
-// UNUSED EXPORTS: createHttpLink
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/core/ApolloLink.js
-var ApolloLink = /*#__PURE__*/__webpack_require__(71350);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/internal/compact.js
-var compact = /*#__PURE__*/__webpack_require__(54336);
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/client-awareness/ClientAwarenessLink.js
 
 
+
+
+
+
+
+
+
+
+
+const backupFetch = (0,_apollo_client_utilities_internal_globals__WEBPACK_IMPORTED_MODULE_6__/* .maybe */ .n)(() => fetch);
+function noop() { }
 /**
- * `ClientAwarenessLink` provides support for providing client awareness
- * features.
+ * `BaseHttpLink` is a terminating link that sends a GraphQL operation to a
+ * remote endpoint over HTTP. It serves as a base link to `HttpLink`.
  *
  * @remarks
  *
- * Client awareness adds identifying information about the client to HTTP
- * requests for use with metrics reporting tools, such as [Apollo GraphOS](https://apollographql.com/docs/graphos/platform).
- * It is included in the functionality of [`HttpLink`](https://apollographql.com/docs/react/api/link/apollo-link-http) by default.
+ * `BaseHttpLink` supports both POST and GET requests, and you can configure
+ * HTTP options on a per-operation basis. You can use these options for
+ * authentication, persisted queries, dynamic URIs, and other granular updates.
  *
- * Client awareness distinguishes between user-provided client awareness
- * (provided by the `clientAwareness` option) and enhanced client awareness
- * (provided by the `enhancedClientAwareness` option). User-provided client
- * awareness enables you to set a customized client name and version for
- * identification in metrics reporting tools. Enhanced client awareness enables
- * the identification of the Apollo Client package name and version.
+ * > [!NOTE]
+ * > Prefer using `HttpLink` over `BaseHttpLink`. Use `BaseHttpLink` when you
+ * > need to disable client awareness features and would like to tree-shake
+ * > the implementation of `ClientAwarenessLink` out of your app bundle.
  *
  * @example
  *
  * ```ts
- * import { ClientAwarenessLink } from "@apollo/client/link/client-awareness";
+ * import { BaseHttpLink } from "@apollo/client/link/http";
  *
- * const link = new ClientAwarenessLink({
- *   clientAwareness: {
- *     name: "My Client",
- *     version: "1",
- *   },
- *   enhancedClientAwareness: {
- *     transport: "extensions",
+ * const link = new BaseHttpLink({
+ *   uri: "http://localhost:4000/graphql",
+ *   headers: {
+ *     authorization: `Bearer ${token}`,
  *   },
  * });
  * ```
  */
-class ClientAwarenessLink extends ApolloLink/* ApolloLink */.C {
+class BaseHttpLink extends (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? (_apollo_client_link__WEBPACK_IMPORTED_MODULE_1__/* .ApolloLink */ .C) : class {}) {
     constructor(options = {}) {
-        super((operation, forward) => {
-            const client = operation.client;
-            const clientOptions = client["queryManager"].clientOptions;
+        let { uri = "/graphql", 
+        // use default global fetch if nothing passed in
+        fetch: preferredFetch, print = _selectHttpOptionsAndBody_js__WEBPACK_IMPORTED_MODULE_9__/* .defaultPrinter */ .i1, includeExtensions, preserveHeaderCase, useGETForQueries, includeUnusedVariables = false, ...requestOptions } = options;
+        if ((/* inlined export .__DEV__ */false)) {
+            // Make sure at least one of preferredFetch, window.fetch, or backupFetch is
+            // defined, so requests won't fail at runtime.
+            checkFetcher(preferredFetch || backupFetch);
+        }
+        const linkConfig = {
+            http: (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_5__/* .compact */ .o)({ includeExtensions, preserveHeaderCase }),
+            options: requestOptions.fetchOptions,
+            credentials: requestOptions.credentials,
+            headers: requestOptions.headers,
+        };
+        super((operation) => {
+            let chosenURI = (0,_selectURI_js__WEBPACK_IMPORTED_MODULE_10__/* .selectURI */ .z)(operation, uri);
             const context = operation.getContext();
-            {
-                const { name, version, transport = "headers", } = (0,compact/* compact */.o)({}, clientOptions.clientAwareness, options.clientAwareness, context.clientAwareness);
-                if (transport === "headers") {
-                    operation.setContext(({ headers }) => {
-                        return {
-                            headers: (0,compact/* compact */.o)(
-                            // setting these first so that they can be overridden by user-provided headers
-                            {
-                                "apollographql-client-name": name,
-                                "apollographql-client-version": version,
-                            }, headers),
-                        };
-                    });
-                }
+            const http = { ...context.http };
+            if ((0,_apollo_client_utilities__WEBPACK_IMPORTED_MODULE_3__/* .isSubscriptionOperation */ .J_)(operation.query)) {
+                http.accept = [
+                    "multipart/mixed;boundary=graphql;subscriptionSpec=1.0",
+                    ...(http.accept || []),
+                ];
             }
-            {
-                const { transport = "extensions" } = (0,compact/* compact */.o)({}, clientOptions.enhancedClientAwareness, options.enhancedClientAwareness);
-                if (transport === "extensions") {
-                    operation.extensions = (0,compact/* compact */.o)(
-                    // setting these first so that it can be overridden by user-provided extensions
-                    {
-                        clientLibrary: {
-                            name: "@apollo/client",
-                            version: client.version,
-                        },
-                    }, operation.extensions);
-                }
-                if (transport === "headers") {
-                    operation.setContext(({ headers }) => {
-                        return {
-                            headers: (0,compact/* compact */.o)(
-                            // setting these first so that they can be overridden by user-provided headers
-                            {
-                                "apollographql-library-name": "@apollo/client",
-                                "apollographql-library-version": client.version,
-                            }, headers),
-                        };
-                    });
-                }
+            const contextConfig = {
+                http,
+                options: context.fetchOptions,
+                credentials: context.credentials,
+                headers: context.headers,
+            };
+            //uses fallback, link, and then context to build options
+            const { options, body } = (0,_selectHttpOptionsAndBody_js__WEBPACK_IMPORTED_MODULE_9__/* .selectHttpOptionsAndBodyInternal */ .HY)(operation, print, _selectHttpOptionsAndBody_js__WEBPACK_IMPORTED_MODULE_9__/* .fallbackHttpConfig */ .R4, linkConfig, contextConfig);
+            if (body.variables && !includeUnusedVariables) {
+                body.variables = (0,_apollo_client_link_utils__WEBPACK_IMPORTED_MODULE_2__/* .filterOperationVariables */ .X)(body.variables, operation.query);
             }
-            return forward(operation);
+            let controller = new AbortController();
+            let cleanupController = () => {
+                controller = undefined;
+            };
+            if (options.signal) {
+                const externalSignal = options.signal;
+                // in an ideal world we could use `AbortSignal.any` here, but
+                // React Native uses https://github.com/mysticatea/abort-controller as
+                // a polyfill for `AbortController`, and it does not support `AbortSignal.any`.
+                const listener = () => {
+                    controller?.abort(externalSignal.reason);
+                };
+                externalSignal.addEventListener("abort", listener, { once: true });
+                cleanupController = () => {
+                    controller?.signal.removeEventListener("abort", cleanupController);
+                    controller = undefined;
+                    // on cleanup, we need to stop listening to `options.signal` to avoid memory leaks
+                    externalSignal.removeEventListener("abort", listener);
+                    cleanupController = noop;
+                };
+                // react native also does not support the addEventListener `signal` option
+                // so we have to simulate that ourself
+                controller.signal.addEventListener("abort", cleanupController, {
+                    once: true,
+                });
+            }
+            options.signal = controller.signal;
+            if (useGETForQueries && !(0,_apollo_client_utilities__WEBPACK_IMPORTED_MODULE_3__/* .isMutationOperation */ .dJ)(operation.query)) {
+                options.method = "GET";
+            }
+            return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable((observer) => {
+                if (options.method === "GET") {
+                    const { newURI, parseError } = (0,_rewriteURIForGET_js__WEBPACK_IMPORTED_MODULE_8__/* .rewriteURIForGET */ .E)(chosenURI, body);
+                    if (parseError) {
+                        throw parseError;
+                    }
+                    chosenURI = newURI;
+                }
+                else {
+                    options.body = JSON.stringify(body);
+                }
+                // Prefer linkOptions.fetch (preferredFetch) if provided, and otherwise
+                // fall back to the *current* global window.fetch function (see issue
+                // #7832), or (if all else fails) the backupFetch function we saved when
+                // this module was first evaluated. This last option protects against the
+                // removal of window.fetch, which is unlikely but not impossible.
+                const currentFetch = preferredFetch || (0,_apollo_client_utilities_internal_globals__WEBPACK_IMPORTED_MODULE_6__/* .maybe */ .n)(() => fetch) || backupFetch;
+                const observerNext = observer.next.bind(observer);
+                currentFetch(chosenURI, options)
+                    .then((response) => {
+                    operation.setContext({ response });
+                    const ctype = response.headers?.get("content-type");
+                    if (ctype !== null && /^multipart\/mixed/i.test(ctype)) {
+                        return (0,_parseAndCheckHttpResponse_js__WEBPACK_IMPORTED_MODULE_7__/* .readMultipartBody */ .t)(response, observerNext);
+                    }
+                    else {
+                        return (0,_parseAndCheckHttpResponse_js__WEBPACK_IMPORTED_MODULE_7__/* .parseAndCheckHttpResponse */ .O)(operation)(response).then(observerNext);
+                    }
+                })
+                    .then(() => {
+                    cleanupController();
+                    observer.complete();
+                })
+                    .catch((err) => {
+                    cleanupController();
+                    observer.error(err);
+                });
+                return () => {
+                    // XXX support canceling this request
+                    // https://developers.google.com/web/updates/2017/09/abortable-fetch
+                    if (controller)
+                        controller.abort();
+                };
+            });
         });
     }
 }
-//# sourceMappingURL=ClientAwarenessLink.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/rxjs@7.8.2/node_modules/rxjs/dist/cjs/index.js
-var cjs = /*#__PURE__*/__webpack_require__(71530);
-// EXTERNAL MODULE: ./node_modules/.pnpm/graphql@16.14.2/node_modules/graphql/language/visitor.mjs
-var visitor = /*#__PURE__*/__webpack_require__(92904);
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/utils/filterOperationVariables.js
+//# sourceMappingURL=BaseHttpLink.js.map
 
-function filterOperationVariables(variables, query) {
-    const result = { ...variables };
-    const unusedNames = new Set(Object.keys(variables));
-    (0,visitor/* visit */.YR)(query, {
-        Variable(node, _key, parent) {
-            // A variable type definition at the top level of a query is not
-            // enough to silence server-side errors about the variable being
-            // unused, so variable definitions do not count as usage.
-            // https://spec.graphql.org/draft/#sec-All-Variables-Used
-            if (parent &&
-                parent.kind !== "VariableDefinition") {
-                unusedNames.delete(node.name.value);
-            }
-        },
-    });
-    unusedNames.forEach((name) => {
-        delete result[name];
-    });
-    return result;
-}
-//# sourceMappingURL=filterOperationVariables.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/internal/getOperationDefinition.js
-var getOperationDefinition = /*#__PURE__*/__webpack_require__(57317);
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/graphql/operations.js
+/***/ },
 
-function isOperation(document, operation) {
-    return (0,getOperationDefinition/* getOperationDefinition */.V)(document)?.operation === operation;
+/***/ 12212
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   P: () => (/* binding */ HttpLink)
+/* harmony export */ });
+/* unused harmony export createHttpLink */
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_link__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(71350);
 }
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_link_client_awareness__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(97889);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _BaseHttpLink_js__WEBPACK_IMPORTED_MODULE_2__ = /*#__PURE__*/__webpack_require__(28193);
+}
+
+
+
 /**
- * Determine if a document is a mutation document.
+ * `HttpLink` is a terminating link that sends a GraphQL operation to a remote
+ * endpoint over HTTP. It combines the functionality of `BaseHttpLink` and
+ * `ClientAwarenessLink` into a single link.
  *
  * @remarks
- * If you are authoring an Apollo link, you might not need this utility.
- * Prefer using the `operationType` property the `operation` object instead.
  *
- * @param document - The GraphQL document to check
- * @returns A boolean indicating if the document is a mutation operation
+ * `HttpLink` supports both POST and GET requests, and you can configure HTTP
+ * options on a per-operation basis. You can use these options for
+ * authentication, persisted queries, dynamic URIs, and other granular updates.
  *
  * @example
  *
  * ```ts
- * import { isMutationOperation } from "@apollo/client/utilities";
+ * import { HttpLink } from "@apollo/client";
  *
- * const mutation = gql`
- *   mutation MyMutation {
- *     # ...
- *   }
- * `;
- *
- * isMutationOperation(mutation); // true
+ * const link = new HttpLink({
+ *   uri: "http://localhost:4000/graphql",
+ *   // Additional options
+ * });
  * ```
  */
-function isMutationOperation(document) {
-    return isOperation(document, "mutation");
+class HttpLink extends (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? (_apollo_client_link__WEBPACK_IMPORTED_MODULE_0__/* .ApolloLink */ .C) : class {}) {
+    constructor(options = {}) {
+        const { left, right, request } = _apollo_client_link__WEBPACK_IMPORTED_MODULE_0__/* .ApolloLink */ .C.from([
+            new _apollo_client_link_client_awareness__WEBPACK_IMPORTED_MODULE_1__/* .ClientAwarenessLink */ .H(options),
+            new _BaseHttpLink_js__WEBPACK_IMPORTED_MODULE_2__/* .BaseHttpLink */ .G(options),
+        ]);
+        super(request);
+        Object.assign(this, { left, right });
+    }
 }
 /**
- * Determine if a document is a query document.
- *
- * @remarks
- * If you are authoring an Apollo link, you might not need this utility.
- * Prefer using the `operationType` property the `operation` object instead.
- *
- * @param document - The GraphQL document to check
- * @returns A boolean indicating if the document is a query operation
- *
- * @example
- *
- * ```ts
- * import { isQueryOperation } from "@apollo/client/utilities";
- *
- * const query = gql`
- *   query MyQuery {
- *     # ...
- *   }
- * `;
- *
- * isQueryOperation(query); // true
- * ```
+ * @deprecated
+ * Use `HttpLink` from `@apollo/client/link/http` instead.
  */
-function isQueryOperation(document) {
-    return isOperation(document, "query");
+const createHttpLink = (options = {}) => new HttpLink(options);
+//# sourceMappingURL=HttpLink.js.map
+
+/***/ },
+
+/***/ 17797
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   O: () => (/* binding */ parseAndCheckHttpResponse),
+/* harmony export */   t: () => (/* binding */ readMultipartBody)
+/* harmony export */ });
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_errors__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(38822);
 }
-/**
- * Determine if a document is a subscription document.
- *
- * @remarks
- * If you are authoring an Apollo link, you might not need this utility.
- * Prefer using the `operationType` property the `operation` object instead.
- *
- * @param document - The GraphQL document to check
- * @returns A boolean indicating if the document is a subscription operation
- *
- * @example
- *
- * ```ts
- * import { isSubscriptionOperation } from "@apollo/client/utilities";
- *
- * const subscription = gql`
- *   subscription MySubscription {
- *     # ...
- *   }
- * `;
- *
- * isSubscriptionOperation(subscription); // true
- * ```
- */
-function isSubscriptionOperation(document) {
-    return isOperation(document, "subscription");
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_errors__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(37676);
 }
-//# sourceMappingURL=operations.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/internal/globals/maybe.js
-var maybe = /*#__PURE__*/__webpack_require__(86386);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/errors/index.js
-var errors = /*#__PURE__*/__webpack_require__(38822);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/errors/CombinedProtocolErrors.js
-var CombinedProtocolErrors = /*#__PURE__*/__webpack_require__(37676);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/errors/ServerError.js
-var ServerError = /*#__PURE__*/__webpack_require__(86501);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/errors/ServerParseError.js
-var ServerParseError = /*#__PURE__*/__webpack_require__(224);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/internal/isNonNullObject.js
-var isNonNullObject = /*#__PURE__*/__webpack_require__(26144);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/invariant/index.js + 1 modules
-var invariant = /*#__PURE__*/__webpack_require__(48761);
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/parseAndCheckHttpResponse.js
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_errors__WEBPACK_IMPORTED_MODULE_2__ = /*#__PURE__*/__webpack_require__(86501);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_errors__WEBPACK_IMPORTED_MODULE_3__ = /*#__PURE__*/__webpack_require__(224);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_4__ = /*#__PURE__*/__webpack_require__(26144);
+}
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_5__ = /*#__PURE__*/__webpack_require__(48761);
+}
 
 
 
-const { hasOwnProperty: parseAndCheckHttpResponse_hasOwnProperty } = Object.prototype;
+const { hasOwnProperty } = Object.prototype;
 /**
  * This function detects an Apollo payload result before it is transformed
  * into a FetchResult via HttpLink; it cannot detect an ApolloPayloadResult
  * once it leaves the link chain.
  */
 function isApolloPayloadResult(value) {
-    return (0,isNonNullObject/* isNonNullObject */.U)(value) && "payload" in value;
+    return (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_4__/* .isNonNullObject */ .U)(value) && "payload" in value;
 }
 async function* consumeMultipartBody(response) {
     const decoder = new TextDecoder("utf-8");
@@ -57343,7 +57411,7 @@ async function* consumeMultipartBody(response) {
     /;\s*boundary=(?:'([^']+)'|"([^"]+)"|([^"'].+?))\s*(?:;|$)/i);
     const boundary = "\r\n--" + (match ? match[1] ?? match[2] ?? match[3] ?? "-" : "-");
     let buffer = "";
-    (0,invariant/* invariant */.V1)(response.body && typeof response.body.getReader === "function", 64);
+    (0,_apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_5__/* .invariant */ .V1)(response.body && typeof response.body.getReader === "function", 64);
     const stream = response.body;
     const reader = stream.getReader();
     let done = false;
@@ -57404,7 +57472,7 @@ async function readMultipartBody(response, nextValue) {
             if ("errors" in result) {
                 next.extensions = {
                     ...next.extensions,
-                    [errors/* PROTOCOL_ERRORS_SYMBOL */.K$]: new CombinedProtocolErrors/* CombinedProtocolErrors */.d(result.errors ?? []),
+                    [_apollo_client_errors__WEBPACK_IMPORTED_MODULE_0__/* .PROTOCOL_ERRORS_SYMBOL */ .K$]: new _apollo_client_errors__WEBPACK_IMPORTED_MODULE_1__/* .CombinedProtocolErrors */ .d(result.errors ?? []),
                 };
             }
             nextValue(next);
@@ -57429,13 +57497,13 @@ function parseHeaders(headerText) {
 }
 function parseJsonEncoding(response, bodyText) {
     if (response.status >= 300) {
-        throw new ServerError/* ServerError */.g(`Response not successful: Received status code ${response.status}`, { response, bodyText });
+        throw new _apollo_client_errors__WEBPACK_IMPORTED_MODULE_2__/* .ServerError */ .g(`Response not successful: Received status code ${response.status}`, { response, bodyText });
     }
     try {
         return JSON.parse(bodyText);
     }
     catch (err) {
-        throw new ServerParseError/* ServerParseError */.f(err, { response, bodyText });
+        throw new _apollo_client_errors__WEBPACK_IMPORTED_MODULE_3__/* .ServerParseError */ .f(err, { response, bodyText });
     }
 }
 function parseGraphQLResponseJsonEncoding(response, bodyText) {
@@ -57443,7 +57511,7 @@ function parseGraphQLResponseJsonEncoding(response, bodyText) {
         return JSON.parse(bodyText);
     }
     catch (err) {
-        throw new ServerParseError/* ServerParseError */.f(err, { response, bodyText });
+        throw new _apollo_client_errors__WEBPACK_IMPORTED_MODULE_3__/* .ServerParseError */ .f(err, { response, bodyText });
     }
 }
 function parseResponse(response, bodyText) {
@@ -57457,9 +57525,9 @@ function parseAndCheckHttpResponse(operations) {
     return (response) => response.text().then((bodyText) => {
         const result = parseResponse(response, bodyText);
         if (!Array.isArray(result) &&
-            !parseAndCheckHttpResponse_hasOwnProperty.call(result, "data") &&
-            !parseAndCheckHttpResponse_hasOwnProperty.call(result, "errors")) {
-            throw new ServerError/* ServerError */.g(`Server response was malformed for query '${Array.isArray(operations) ?
+            !hasOwnProperty.call(result, "data") &&
+            !hasOwnProperty.call(result, "errors")) {
+            throw new _apollo_client_errors__WEBPACK_IMPORTED_MODULE_2__/* .ServerError */ .g(`Server response was malformed for query '${Array.isArray(operations) ?
                 operations.map((op) => op.operationName)
                 : operations.operationName}'.`, { response, bodyText });
         }
@@ -57468,7 +57536,15 @@ function parseAndCheckHttpResponse(operations) {
 }
 //# sourceMappingURL=parseAndCheckHttpResponse.js.map
 
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/rewriteURIForGET.js
+
+/***/ },
+
+/***/ 60323
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   E: () => (/* binding */ rewriteURIForGET)
+/* harmony export */ });
 // For GET operations, returns the given URI rewritten with parameters, or a
 // parse error.
 function rewriteURIForGET(chosenURI, body) {
@@ -57521,16 +57597,26 @@ function rewriteURIForGET(chosenURI, body) {
     return { newURI };
 }
 //# sourceMappingURL=rewriteURIForGET.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/utilities/graphql/print.js + 1 modules
-var print = /*#__PURE__*/__webpack_require__(5394);
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/selectHttpOptionsAndBody.js
 
-const defaultHttpOptions = {
+/***/ },
+
+/***/ 42803
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HY: () => (/* binding */ selectHttpOptionsAndBodyInternal)
+/* harmony export */ });
+/* unused harmony export selectHttpOptionsAndBody */
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(5394);
+}
+
+const defaultHttpOptions = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? ({
     includeQuery: true,
     includeExtensions: true,
     preserveHeaderCase: false,
-};
-const defaultHeaders = {
+}) : null);
+const defaultHeaders = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? ({
     // headers are case insensitive (https://stackoverflow.com/a/5259004)
     accept: "application/graphql-response+json,application/json;q=0.9",
     // The content-type header describes the type of the body of the request, and
@@ -57546,15 +57632,15 @@ const defaultHeaders = {
     // https://www.apollographql.com/docs/apollo-server/security/cors/#preventing-cross-site-request-forgery-csrf
     // for more details.
     "content-type": "application/json",
-};
-const defaultOptions = {
+}) : null);
+const defaultOptions = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? ({
     method: "POST",
-};
-const fallbackHttpConfig = {
+}) : null);
+const fallbackHttpConfig = (/* runtime-dependent pure expression or super */ /^(250|49|6|748|792|888)$/.test(__webpack_require__.j) ? ({
     http: defaultHttpOptions,
     headers: defaultHeaders,
     options: defaultOptions,
-};
+}) : null);
 const defaultPrinter = (ast, printer) => printer(ast);
 function selectHttpOptionsAndBody(operation, fallbackConfig, ...configs) {
     configs.unshift(fallbackConfig);
@@ -57591,7 +57677,7 @@ function selectHttpOptionsAndBodyInternal(operation, printer, ...configs) {
         body.extensions = extensions;
     // not sending the query (i.e persisted queries)
     if (http.includeQuery)
-        body.query = printer(query, print/* print */.y);
+        body.query = printer(query, _apollo_client_utilities__WEBPACK_IMPORTED_MODULE_0__/* .print */ .y);
     return {
         options,
         body,
@@ -57627,7 +57713,17 @@ function removeDuplicateHeaders(headers, preserveHeaderCase) {
     return normalizedHeaders;
 }
 //# sourceMappingURL=selectHttpOptionsAndBody.js.map
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/selectURI.js
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "R4", 0, /* binding */ fallbackHttpConfig,
+/* harmony export */   "i1", 0, /* binding */ defaultPrinter
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 39392
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
 const selectURI = (operation, fallbackURI) => {
     const context = operation.getContext();
     const contextURI = context.uri;
@@ -57642,207 +57738,10 @@ const selectURI = (operation, fallbackURI) => {
     }
 };
 //# sourceMappingURL=selectURI.js.map
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/BaseHttpLink.js
-/* unused harmony import specifier */ var checkFetcher;
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "z", 0, /* binding */ selectURI
+/* harmony export */ ]);
 
-
-
-
-
-
-
-
-
-
-
-
-const backupFetch = (0,maybe/* maybe */.n)(() => fetch);
-function noop() { }
-/**
- * `BaseHttpLink` is a terminating link that sends a GraphQL operation to a
- * remote endpoint over HTTP. It serves as a base link to `HttpLink`.
- *
- * @remarks
- *
- * `BaseHttpLink` supports both POST and GET requests, and you can configure
- * HTTP options on a per-operation basis. You can use these options for
- * authentication, persisted queries, dynamic URIs, and other granular updates.
- *
- * > [!NOTE]
- * > Prefer using `HttpLink` over `BaseHttpLink`. Use `BaseHttpLink` when you
- * > need to disable client awareness features and would like to tree-shake
- * > the implementation of `ClientAwarenessLink` out of your app bundle.
- *
- * @example
- *
- * ```ts
- * import { BaseHttpLink } from "@apollo/client/link/http";
- *
- * const link = new BaseHttpLink({
- *   uri: "http://localhost:4000/graphql",
- *   headers: {
- *     authorization: `Bearer ${token}`,
- *   },
- * });
- * ```
- */
-class BaseHttpLink extends ApolloLink/* ApolloLink */.C {
-    constructor(options = {}) {
-        let { uri = "/graphql", 
-        // use default global fetch if nothing passed in
-        fetch: preferredFetch, print = defaultPrinter, includeExtensions, preserveHeaderCase, useGETForQueries, includeUnusedVariables = false, ...requestOptions } = options;
-        if ((/* inlined export .__DEV__ */false)) {
-            // Make sure at least one of preferredFetch, window.fetch, or backupFetch is
-            // defined, so requests won't fail at runtime.
-            checkFetcher(preferredFetch || backupFetch);
-        }
-        const linkConfig = {
-            http: (0,compact/* compact */.o)({ includeExtensions, preserveHeaderCase }),
-            options: requestOptions.fetchOptions,
-            credentials: requestOptions.credentials,
-            headers: requestOptions.headers,
-        };
-        super((operation) => {
-            let chosenURI = selectURI(operation, uri);
-            const context = operation.getContext();
-            const http = { ...context.http };
-            if (isSubscriptionOperation(operation.query)) {
-                http.accept = [
-                    "multipart/mixed;boundary=graphql;subscriptionSpec=1.0",
-                    ...(http.accept || []),
-                ];
-            }
-            const contextConfig = {
-                http,
-                options: context.fetchOptions,
-                credentials: context.credentials,
-                headers: context.headers,
-            };
-            //uses fallback, link, and then context to build options
-            const { options, body } = selectHttpOptionsAndBodyInternal(operation, print, fallbackHttpConfig, linkConfig, contextConfig);
-            if (body.variables && !includeUnusedVariables) {
-                body.variables = filterOperationVariables(body.variables, operation.query);
-            }
-            let controller = new AbortController();
-            let cleanupController = () => {
-                controller = undefined;
-            };
-            if (options.signal) {
-                const externalSignal = options.signal;
-                // in an ideal world we could use `AbortSignal.any` here, but
-                // React Native uses https://github.com/mysticatea/abort-controller as
-                // a polyfill for `AbortController`, and it does not support `AbortSignal.any`.
-                const listener = () => {
-                    controller?.abort(externalSignal.reason);
-                };
-                externalSignal.addEventListener("abort", listener, { once: true });
-                cleanupController = () => {
-                    controller?.signal.removeEventListener("abort", cleanupController);
-                    controller = undefined;
-                    // on cleanup, we need to stop listening to `options.signal` to avoid memory leaks
-                    externalSignal.removeEventListener("abort", listener);
-                    cleanupController = noop;
-                };
-                // react native also does not support the addEventListener `signal` option
-                // so we have to simulate that ourself
-                controller.signal.addEventListener("abort", cleanupController, {
-                    once: true,
-                });
-            }
-            options.signal = controller.signal;
-            if (useGETForQueries && !isMutationOperation(operation.query)) {
-                options.method = "GET";
-            }
-            return new cjs.Observable((observer) => {
-                if (options.method === "GET") {
-                    const { newURI, parseError } = rewriteURIForGET(chosenURI, body);
-                    if (parseError) {
-                        throw parseError;
-                    }
-                    chosenURI = newURI;
-                }
-                else {
-                    options.body = JSON.stringify(body);
-                }
-                // Prefer linkOptions.fetch (preferredFetch) if provided, and otherwise
-                // fall back to the *current* global window.fetch function (see issue
-                // #7832), or (if all else fails) the backupFetch function we saved when
-                // this module was first evaluated. This last option protects against the
-                // removal of window.fetch, which is unlikely but not impossible.
-                const currentFetch = preferredFetch || (0,maybe/* maybe */.n)(() => fetch) || backupFetch;
-                const observerNext = observer.next.bind(observer);
-                currentFetch(chosenURI, options)
-                    .then((response) => {
-                    operation.setContext({ response });
-                    const ctype = response.headers?.get("content-type");
-                    if (ctype !== null && /^multipart\/mixed/i.test(ctype)) {
-                        return readMultipartBody(response, observerNext);
-                    }
-                    else {
-                        return parseAndCheckHttpResponse(operation)(response).then(observerNext);
-                    }
-                })
-                    .then(() => {
-                    cleanupController();
-                    observer.complete();
-                })
-                    .catch((err) => {
-                    cleanupController();
-                    observer.error(err);
-                });
-                return () => {
-                    // XXX support canceling this request
-                    // https://developers.google.com/web/updates/2017/09/abortable-fetch
-                    if (controller)
-                        controller.abort();
-                };
-            });
-        });
-    }
-}
-//# sourceMappingURL=BaseHttpLink.js.map
-;// ./node_modules/.pnpm/@apollo+client@4.3.11_graphql-ws@6.5.0_graphql@16.14.2_ws@8.22.0__graphql@16.14.2_react@19.3.1_rxjs@7.8.2/node_modules/@apollo/client/link/http/HttpLink.js
-
-
-
-/**
- * `HttpLink` is a terminating link that sends a GraphQL operation to a remote
- * endpoint over HTTP. It combines the functionality of `BaseHttpLink` and
- * `ClientAwarenessLink` into a single link.
- *
- * @remarks
- *
- * `HttpLink` supports both POST and GET requests, and you can configure HTTP
- * options on a per-operation basis. You can use these options for
- * authentication, persisted queries, dynamic URIs, and other granular updates.
- *
- * @example
- *
- * ```ts
- * import { HttpLink } from "@apollo/client";
- *
- * const link = new HttpLink({
- *   uri: "http://localhost:4000/graphql",
- *   // Additional options
- * });
- * ```
- */
-class HttpLink extends ApolloLink/* ApolloLink */.C {
-    constructor(options = {}) {
-        const { left, right, request } = ApolloLink/* ApolloLink */.C.from([
-            new ClientAwarenessLink(options),
-            new BaseHttpLink(options),
-        ]);
-        super(request);
-        Object.assign(this, { left, right });
-    }
-}
-/**
- * @deprecated
- * Use `HttpLink` from `@apollo/client/link/http` instead.
- */
-const createHttpLink = (options = {}) => new HttpLink(options);
-//# sourceMappingURL=HttpLink.js.map
 
 /***/ },
 
@@ -57892,6 +57791,40 @@ function createOperation(request, { client }) {
     return operation;
 }
 //# sourceMappingURL=createOperation.js.map
+
+/***/ },
+
+/***/ 3955
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   X: () => (/* binding */ filterOperationVariables)
+/* harmony export */ });
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var graphql__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(92904);
+}
+
+function filterOperationVariables(variables, query) {
+    const result = { ...variables };
+    const unusedNames = new Set(Object.keys(variables));
+    (0,graphql__WEBPACK_IMPORTED_MODULE_0__/* .visit */ .YR)(query, {
+        Variable(node, _key, parent) {
+            // A variable type definition at the top level of a query is not
+            // enough to silence server-side errors about the variable being
+            // unused, so variable definitions do not count as usage.
+            // https://spec.graphql.org/draft/#sec-All-Variables-Used
+            if (parent &&
+                parent.kind !== "VariableDefinition") {
+                unusedNames.delete(node.name.value);
+            }
+        },
+    });
+    unusedNames.forEach((name) => {
+        delete result[name];
+    });
+    return result;
+}
+//# sourceMappingURL=filterOperationVariables.js.map
 
 /***/ },
 
@@ -58030,7 +57963,7 @@ function getAccessorWarningDescriptor(fieldName, value, path, operationName, ope
         if (_utils_js__WEBPACK_IMPORTED_MODULE_5__/* .disableWarningsSlot */ .y.getValue()) {
             return value;
         }
-        (/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_4__/* .invariant */ .V1.warn(42, operationName ?
+        ;(/* inlined export .__DEV__ */false) && _apollo_client_utilities_invariant__WEBPACK_IMPORTED_MODULE_4__/* .invariant */ .V1.warn(42, operationName ?
             `${operationType} '${operationName}'`
             : `anonymous ${operationType}`, `${path}.${fieldName}`.replace(/^\./, ""));
         getValue = () => value;
@@ -58466,6 +58399,106 @@ class DocumentTransform {
 }
 //# sourceMappingURL=DocumentTransform.js.map
 
+
+/***/ },
+
+/***/ 24007
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   J_: () => (/* binding */ isSubscriptionOperation),
+/* harmony export */   dJ: () => (/* binding */ isMutationOperation)
+/* harmony export */ });
+/* unused harmony export isQueryOperation */
+if (/^(250|49|6|748|792|888)$/.test(__webpack_require__.j)) {
+	/* harmony import */ var _apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(57317);
+}
+
+function isOperation(document, operation) {
+    return (0,_apollo_client_utilities_internal__WEBPACK_IMPORTED_MODULE_0__/* .getOperationDefinition */ .V)(document)?.operation === operation;
+}
+/**
+ * Determine if a document is a mutation document.
+ *
+ * @remarks
+ * If you are authoring an Apollo link, you might not need this utility.
+ * Prefer using the `operationType` property the `operation` object instead.
+ *
+ * @param document - The GraphQL document to check
+ * @returns A boolean indicating if the document is a mutation operation
+ *
+ * @example
+ *
+ * ```ts
+ * import { isMutationOperation } from "@apollo/client/utilities";
+ *
+ * const mutation = gql`
+ *   mutation MyMutation {
+ *     # ...
+ *   }
+ * `;
+ *
+ * isMutationOperation(mutation); // true
+ * ```
+ */
+function isMutationOperation(document) {
+    return isOperation(document, "mutation");
+}
+/**
+ * Determine if a document is a query document.
+ *
+ * @remarks
+ * If you are authoring an Apollo link, you might not need this utility.
+ * Prefer using the `operationType` property the `operation` object instead.
+ *
+ * @param document - The GraphQL document to check
+ * @returns A boolean indicating if the document is a query operation
+ *
+ * @example
+ *
+ * ```ts
+ * import { isQueryOperation } from "@apollo/client/utilities";
+ *
+ * const query = gql`
+ *   query MyQuery {
+ *     # ...
+ *   }
+ * `;
+ *
+ * isQueryOperation(query); // true
+ * ```
+ */
+function isQueryOperation(document) {
+    return isOperation(document, "query");
+}
+/**
+ * Determine if a document is a subscription document.
+ *
+ * @remarks
+ * If you are authoring an Apollo link, you might not need this utility.
+ * Prefer using the `operationType` property the `operation` object instead.
+ *
+ * @param document - The GraphQL document to check
+ * @returns A boolean indicating if the document is a subscription operation
+ *
+ * @example
+ *
+ * ```ts
+ * import { isSubscriptionOperation } from "@apollo/client/utilities";
+ *
+ * const subscription = gql`
+ *   subscription MySubscription {
+ *     # ...
+ *   }
+ * `;
+ *
+ * isSubscriptionOperation(subscription); // true
+ * ```
+ */
+function isSubscriptionOperation(document) {
+    return isOperation(document, "subscription");
+}
+//# sourceMappingURL=operations.js.map
 
 /***/ },
 
@@ -71298,7 +71331,7 @@ var tr46_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 var __webpack_unused_export__;
 
 
-var punycode = (external_punycode_namespaceFn());
+var punycode = (external_punycode_namespaceFn(1));
 var mappingTable = (mappingTable_namespaceFn());
 
 var PROCESSING_OPTIONS = {
@@ -72111,7 +72144,7 @@ exports.URL = (URL_namespaceFn()["interface"]);
 // MODULE: ./node_modules/.pnpm/whatwg-url@5.0.0/node_modules/whatwg-url/lib/url-state-machine.js
 var url_state_machine_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
-const punycode = (external_punycode_namespaceFn());
+const punycode = (external_punycode_namespaceFn(1));
 const tr46 = (tr46_namespaceFn());
 
 const specialSchemes = {
@@ -73437,7 +73470,7 @@ __webpack_unused_export__ = function (wrapper) {
 });
 
 // EXTERNAL MODULE: external "punycode"
-var external_punycode_namespaceFn = () => {
+const external_punycode_namespaceFn = () => {
 	return __webpack_require__(24876);
 };
 
