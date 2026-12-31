@@ -65330,7 +65330,7 @@ function removeHook(state, name, method) {
 
 /***/ },
 
-/***/ 10771
+/***/ 642
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -65357,7 +65357,7 @@ function getIgnoreAttributesFn(ignoreAttributes) {
 
 /***/ },
 
-/***/ 14552
+/***/ 49069
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -65432,14 +65432,14 @@ const criticalProperties = (/* runtime-dependent pure expression or super */ /^(
 
 /***/ },
 
-/***/ 51400
+/***/ 58531
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   t: () => (/* binding */ validate)
 /* harmony export */ });
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(14552);
+	/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(49069);
 }
 
 
@@ -65961,7 +65961,7 @@ function getPositionFromMatch(match) {
 
 /***/ },
 
-/***/ 52997
+/***/ 20506
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -65970,7 +65970,7 @@ __webpack_require__.d(__webpack_exports__, {
   A: () => (/* binding */ DocTypeReader)
 });
 
-;// ./node_modules/.pnpm/xml-naming@0.3.0/node_modules/xml-naming/src/index.js
+;// ./node_modules/.pnpm/xml-naming@0.3.1/node_modules/xml-naming/src/index.js
 /**
  * xml-naming
  * Validates XML Name productions as defined in the XML 1.0 and 1.1 specifications.
@@ -66066,6 +66066,13 @@ const nameChar11 =
 //   supplementary code points rather than lone surrogates (which are illegal XML).
 // ---------------------------------------------------------------------------
 
+// XML whitespace production S ::= (#x20 | #x9 | #xD | #xA)+ (same in 1.0 and 1.1).
+// Deliberately NOT JS `\s`: `\s` also matches U+1680 and U+FEFF, which are valid
+// NameChars, so `[NameChar]+(?:\s+[NameChar]+)*` has overlapping quantifiers and
+// backtracks exponentially on a failing match (ReDoS). The separator class must
+// stay disjoint from the NameChar class.
+const XML_WS = '\\x20\\x09\\x0D\\x0A';
+
 const buildRegexes = (startChar, char, flags = '') => {
   const ncStart = startChar.replace(':', '');
   const ncChar = char.replace(':', '');
@@ -66076,7 +66083,7 @@ const buildRegexes = (startChar, char, flags = '') => {
     ncName: new RegExp(`^${ncNamePat}$`, flags),
     qName: new RegExp(`^${ncNamePat}(?::${ncNamePat})?$`, flags),
     nmToken: new RegExp(`^[${char}]+$`, flags),
-    nmTokens: new RegExp(`^[${char}]+(?:\\s+[${char}]+)*$`, flags),
+    nmTokens: new RegExp(`^[${char}]+(?:[${XML_WS}]+[${char}]+)*$`, flags),
   };
 };
 
@@ -66127,7 +66134,7 @@ const getRegexes = (xmlVersion = '1.0', asciiOnly = false) => {
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const src_name = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).name.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).name.test(str);
 
 /**
  * Returns true if the string is a valid NCName (Non-Colonized Name).
@@ -66138,7 +66145,7 @@ const src_name = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const ncName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).ncName.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).ncName.test(str);
 
 /**
  * Returns true if the string is a valid QName (Qualified Name).
@@ -66149,7 +66156,7 @@ const ncName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const qName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).qName.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).qName.test(str);
 
 /**
  * Returns true if the string is a valid NMToken.
@@ -66160,7 +66167,7 @@ const qName = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const nmToken = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).nmToken.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).nmToken.test(str);
 
 /**
  * Returns true if the string is a valid NMTokens value.
@@ -66171,7 +66178,7 @@ const nmToken = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
  *   asciiOnly: skip unicode-aware matching, ASCII names only (default false).
  */
 const nmTokens = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
-  getRegexes(xmlVersion, asciiOnly).nmTokens.test(str);
+  typeof str === 'string' && getRegexes(xmlVersion, asciiOnly).nmTokens.test(str);
 
 // ---------------------------------------------------------------------------
 // Memoized validator factory
@@ -66199,6 +66206,9 @@ const nmTokens = (str, { xmlVersion = '1.0', asciiOnly = false } = {}) =>
 
 const PRODUCTIONS = (/* unused pure expression or super */ null && (['name', 'ncName', 'qName', 'nmToken', 'nmTokens']));
 
+// Real tag/attribute vocabularies are short. validate but dont cache
+const MAX_CACHED_LENGTH = 256;
+
 /**
  * Returns a memoized boolean validator function for a single production,
  * with opts fixed at creation time.
@@ -66221,11 +66231,13 @@ const createValidator = (production, { xmlVersion = '1.0', asciiOnly = false, ma
   let cache = new Map();
 
   const validator = (str) => {
+    if (typeof str !== 'string') return false; // never becomes a cache key
+
     const cached = cache.get(str);
     if (cached !== undefined) return cached;
 
     const result = regex.test(str);
-    if (cache.size < maxCacheSize) cache.set(str, result);
+    if (cache.size < maxCacheSize && str.length <= MAX_CACHED_LENGTH) cache.set(str, result);
     return result;
   };
 
@@ -66251,6 +66263,10 @@ const validate = (str, production, { xmlVersion = '1.0', asciiOnly = false } = {
     throw new TypeError(
       `Unknown production "${production}". Must be one of: ${PRODUCTIONS.join(', ')}`
     );
+  }
+
+  if (typeof str !== 'string') {
+    return { valid: false, production, input: str, reason: 'Input must be a string' };
   }
 
   const validators = { name: src_name, ncName, qName, nmToken, nmTokens };
@@ -66353,7 +66369,8 @@ const sanitize = (str, production = 'name', { replacement = '_', asciiOnly = fal
 
   return result || replacement;
 };
-;// ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+
+;// ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 
 
 class DocTypeReader {
@@ -66783,12 +66800,12 @@ function validateEntityName(name, xmlVersion) {
 
 /***/ },
 
-/***/ 42958
+/***/ 90275
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* unused harmony export defaultOptions */
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(14552);
+	/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(49069);
 }
 
 
@@ -66961,7 +66978,7 @@ const buildOptions = function (options) {
 
 /***/ },
 
-/***/ 44542
+/***/ 28489
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -66970,12 +66987,12 @@ __webpack_require__.d(__webpack_exports__, {
   A: () => (/* binding */ OrderedObjParser)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/util.js
-var util = /*#__PURE__*/__webpack_require__(14552);
-// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
-var xmlNode = /*#__PURE__*/__webpack_require__(3470);
-// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js + 1 modules
-var DocTypeReader = /*#__PURE__*/__webpack_require__(52997);
+// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/util.js
+var util = /*#__PURE__*/__webpack_require__(49069);
+// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+var xmlNode = /*#__PURE__*/__webpack_require__(97177);
+// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js + 1 modules
+var DocTypeReader = /*#__PURE__*/__webpack_require__(20506);
 ;// ./node_modules/.pnpm/anynum@1.0.1/node_modules/anynum/digitTable.js
 /**
  * Flat lookup table: maps Unicode code point → ASCII digit (0-9).
@@ -67408,8 +67425,8 @@ function handleInfinity(str, num, options) {
     }
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/ignoreAttributes.js
-var ignoreAttributes = /*#__PURE__*/__webpack_require__(10771);
+// EXTERNAL MODULE: ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/ignoreAttributes.js
+var ignoreAttributes = /*#__PURE__*/__webpack_require__(642);
 // EXTERNAL MODULE: ./node_modules/.pnpm/path-expression-matcher@1.6.2/node_modules/path-expression-matcher/src/Matcher.js
 var Matcher = /*#__PURE__*/__webpack_require__(75756);
 // EXTERNAL MODULE: ./node_modules/.pnpm/path-expression-matcher@1.6.2/node_modules/path-expression-matcher/src/Expression.js
@@ -67420,13 +67437,13 @@ var ExpressionSet = /*#__PURE__*/__webpack_require__(61404);
 var entities = /*#__PURE__*/__webpack_require__(77746);
 // EXTERNAL MODULE: ./node_modules/.pnpm/@nodable+entities@3.1.0/node_modules/@nodable/entities/src/EntityDecoder.js
 var EntityDecoder = /*#__PURE__*/__webpack_require__(80124);
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/index.js + 7 modules
-var src = /*#__PURE__*/__webpack_require__(38918);
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/html.js
-var html = /*#__PURE__*/__webpack_require__(47198);
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/xml.js
-var xml = /*#__PURE__*/__webpack_require__(89018);
-;// ./node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/index.js + 7 modules
+var src = /*#__PURE__*/__webpack_require__(51659);
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/html.js
+var html = /*#__PURE__*/__webpack_require__(80825);
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/xml.js
+var xml = /*#__PURE__*/__webpack_require__(47847);
+;// ./node_modules/.pnpm/fast-xml-parser@5.12.2/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 
 ///@ts-check
 
@@ -68343,26 +68360,26 @@ function sanitizeName(name, options) {
 
 /***/ },
 
-/***/ 95109
+/***/ 47758
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ XMLParser)
 /* harmony export */ });
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _OptionsBuilder_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(42958);
+	/* harmony import */ var _OptionsBuilder_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(90275);
 }
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _OrderedObjParser_js__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(44542);
+	/* harmony import */ var _OrderedObjParser_js__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(28489);
 }
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _node2json_js__WEBPACK_IMPORTED_MODULE_2__ = /*#__PURE__*/__webpack_require__(21519);
+	/* harmony import */ var _node2json_js__WEBPACK_IMPORTED_MODULE_2__ = /*#__PURE__*/__webpack_require__(42820);
 }
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _validator_js__WEBPACK_IMPORTED_MODULE_3__ = /*#__PURE__*/__webpack_require__(51400);
+	/* harmony import */ var _validator_js__WEBPACK_IMPORTED_MODULE_3__ = /*#__PURE__*/__webpack_require__(58531);
 }
 if (/^(245|367|390)$/.test(__webpack_require__.j)) {
-	/* harmony import */ var _xmlNode_js__WEBPACK_IMPORTED_MODULE_4__ = /*#__PURE__*/__webpack_require__(3470);
+	/* harmony import */ var _xmlNode_js__WEBPACK_IMPORTED_MODULE_4__ = /*#__PURE__*/__webpack_require__(97177);
 }
 /* global Uint8Array */
 
@@ -68444,13 +68461,13 @@ class XMLParser {
 
 /***/ },
 
-/***/ 21519
+/***/ 42820
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ prettify)
 /* harmony export */ });
-/* harmony import */ var _xmlNode_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(3470);
+/* harmony import */ var _xmlNode_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(97177);
 
 
 
@@ -68631,7 +68648,7 @@ function isLeafTag(obj, options) {
 
 /***/ },
 
-/***/ 3470
+/***/ 97177
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -70124,7 +70141,7 @@ function getVisitFn(visitor, kind, isLeaving) {
 
 /***/ },
 
-/***/ 47198
+/***/ 80825
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /**
@@ -70177,8 +70194,9 @@ const HTML_PATTERNS = (/* runtime-dependent pure expression or super */ /^(245|3
   {
     id: 'html-inline-event-handler',
     description: 'Inline event handler attributes: onclick=, onerror=, onload=, etc.',
-    // \bon ensures we match a word boundary so "phonetic=" is not caught
-    pattern: /\bon\w{1,30}\s*=/i,
+    // Attribute position only: start of input, whitespace, `/`, a closing quote, or an entity for one.
+    // `\b` alone also matches after `?`/`&` in URLs.
+    pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on\w{1,30}\s*=/i,
   },
   {
     id: 'html-entity-obfuscated-script',
@@ -70237,7 +70255,7 @@ const HTML_PATTERNS = (/* runtime-dependent pure expression or super */ /^(245|3
 
 /***/ },
 
-/***/ 89018
+/***/ 47847
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /**
@@ -70327,7 +70345,7 @@ const XML_PATTERNS = (/* runtime-dependent pure expression or super */ /^(245|36
 
 /***/ },
 
-/***/ 38918
+/***/ 51659
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -70338,7 +70356,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: HTML, VALID_CONTEXTS, XML, allUnsafe, default, whyUnsafe
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/sql.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/sql.js
 /**
  * SQL context patterns — high-precision rules only.
  *
@@ -70435,7 +70453,7 @@ const SQL_PATTERNS = [
 
 /* harmony default export */ const sql = (SQL_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/sql-strict.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/sql-strict.js
 /**
  * SQL-STRICT context patterns.
  *
@@ -70484,13 +70502,13 @@ const SQL_STRICT_PATTERNS = [...sql, ...SQL_STRICT_EXTRA];
 
 /* harmony default export */ const sql_strict = (SQL_STRICT_PATTERNS);
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/util/decode-entities.js
-var decode_entities = /*#__PURE__*/__webpack_require__(32969);
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/html.js
-var html = /*#__PURE__*/__webpack_require__(47198);
-// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/xml.js
-var xml = /*#__PURE__*/__webpack_require__(89018);
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/svg.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/util/decode-entities.js
+var decode_entities = /*#__PURE__*/__webpack_require__(29460);
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/html.js
+var html = /*#__PURE__*/__webpack_require__(80825);
+// EXTERNAL MODULE: ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/xml.js
+var xml = /*#__PURE__*/__webpack_require__(47847);
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/svg.js
 /**
  * SVG context patterns.
  *
@@ -70547,12 +70565,13 @@ const SVG_PATTERNS = [
   {
     id: 'svg-event-handler',
     description: 'SVG-specific event handler attributes: onload=, onerror=, onactivate=, etc.',
-    pattern: /\bon(?:load|error|activate|begin|end|repeat|focus|blur|click|mouse\w{1,20}|key\w{1,20})\s*=/i,
+    // Attribute position only, including &quot; &apos; &sol; before on*=.
+    pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on(?:load|error|activate|begin|end|repeat|focus|blur|click|mouse\w{1,20}|key\w{1,20})\s*=/i,
   },
   {
     id: 'svg-handler-generic',
     description: 'Generic on* handler catch-all for SVG attributes',
-    pattern: /\bon\w{1,30}\s*=/i,
+    pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on\w{1,30}\s*=/i,
   },
   {
     id: 'svg-filter-feimage',
@@ -70573,7 +70592,7 @@ const SVG_PATTERNS = [
 
 /* harmony default export */ const svg = (SVG_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/shell.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/shell.js
 /**
  * SHELL context patterns.
  *
@@ -70680,7 +70699,7 @@ const SHELL_PATTERNS = [
 
 /* harmony default export */ const shell = (SHELL_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/redos.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/redos.js
 /**
  * REDOS context patterns.
  *
@@ -70742,7 +70761,7 @@ const REDOS_PATTERNS = [
 
 /* harmony default export */ const redos = (REDOS_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/nosql.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/nosql.js
 /**
  * NOSQL context patterns.
  *
@@ -70858,7 +70877,7 @@ const NOSQL_PATTERNS = [
 
 /* harmony default export */ const nosql = (NOSQL_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/contexts/log.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/contexts/log.js
 /**
  * LOG context patterns.
  *
@@ -70958,7 +70977,7 @@ const LOG_PATTERNS = [
 
 /* harmony default export */ const log = (LOG_PATTERNS);
 
-;// ./node_modules/.pnpm/is-unsafe@2.0.3/node_modules/is-unsafe/src/index.js
+;// ./node_modules/.pnpm/is-unsafe@2.0.4/node_modules/is-unsafe/src/index.js
 /**
  * is-unsafe v2
  *
@@ -71255,7 +71274,7 @@ function allUnsafe(value, context) {
 
 /***/ },
 
-/***/ 32969
+/***/ 29460
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
