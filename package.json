@@ -31,7 +31,7 @@
         "@actions/glob": "0.7.0",
         "@apollo/client": "4.3.12",
         "cross-fetch": "4.1.0",
-        "fast-xml-parser": "5.12.1",
+        "fast-xml-parser": "5.12.2",
         "graphql": "16.14.2",
         "graphql-ws": "6.5.0",
         "he": "1.2.0"
